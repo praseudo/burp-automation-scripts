@@ -1,0 +1,19 @@
+metadata:
+    language: v1-beta
+    name: "Negative quantity accepted"
+    description: "Re-sends the request with a negative quantity to test if it is accepted"
+    author: "DeDefence"
+
+given request then
+    if {base.request.body} matches "quantity" then
+        send request called check:
+            replacing body: {regex_replace({base.request.body}, "(quantity[^0-9-]*)[0-9]+", `$1-13`)}
+
+        if {check.response.status_code} is "200" and "-13" in {check.response.body} then
+            report issue:
+                severity: high
+                confidence: firm
+                detail: "The endpoint accepted a negative quantity (-13), a business-logic flaw."
+                remediation: "Reject quantities of zero or less on the server side."
+            end if
+    end if

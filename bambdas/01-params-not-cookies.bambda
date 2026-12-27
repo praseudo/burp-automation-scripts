@@ -1,0 +1,10 @@
+// Bambda: HTTP history / Proxy filter
+// Shows only IN-SCOPE requests that carry a real parameter,
+// and ignores the session cookie (so logging in does not flood the list).
+// Where to paste: Proxy > HTTP history > Filter bar > Scripts
+var req = requestResponse.request();
+if (!req.isInScope()) {
+    return false;
+}
+return req.parameters().stream()
+    .anyMatch(p -> p.type() != burp.api.montoya.http.message.params.HttpParameterType.COOKIE);

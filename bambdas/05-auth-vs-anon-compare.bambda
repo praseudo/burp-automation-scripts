@@ -1,0 +1,13 @@
+// Bambda: CUSTOM ACTION (not a filter)
+// Re-sends the selected request with Authorization and Cookie stripped,
+// then logs whether the no-auth response matches the authed one.
+// Identical means the endpoint does not enforce auth at all.
+// Where to run: select requests > right-click > Extensions > custom action,
+// or paste into a custom-action Bambda slot.
+var resp1 = requestResponse.response();
+var m1 = resp1.statusCode() + "." + resp1.headerValue("Content-Length");
+var resp2 = api().http().sendRequest(requestResponse.request()
+                .withRemovedHeader("Authorization")
+                .withRemovedHeader("Cookie")).response();
+var m2 = resp2.statusCode() + "." + resp2.headerValue("Content-Length");
+logging().logToOutput(m1.equals(m2) ? "Identical" : m1 + " vs " + m2);

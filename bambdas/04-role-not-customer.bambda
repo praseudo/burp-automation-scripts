@@ -1,0 +1,7 @@
+// Bambda: HTTP history / Proxy filter  (AI-written in the video)
+// Shows requests whose body has a "role" field that is NOT "customer".
+// Catches mass-assignment / privilege-escalation attempts (e.g. "role":"admin").
+// Where to paste: Proxy > HTTP history > Filter bar > Scripts
+if (!requestResponse.request().isInScope()) return false;
+String body = requestResponse.request().bodyToString();
+return body.contains("\"role\"") && !body.contains("\"role\":\"customer\"");

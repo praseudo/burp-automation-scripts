@@ -1,0 +1,12 @@
+// Bambda: HTTP history / Proxy filter
+// Shows requests where a parameter value contains another URL.
+// This surfaces your SSRF attack surface (stock checks, image-by-URL, webhooks).
+// Where to paste: Proxy > HTTP history > Filter bar > Scripts
+HttpRequest request = requestResponse.request();
+if (request.hasParameters()){
+    for (ParsedHttpParameter p : request.parameters()){
+        String v = p.value();
+        if (v.contains("http://") || v.contains("https://")) return true;
+    }
+}
+return false;

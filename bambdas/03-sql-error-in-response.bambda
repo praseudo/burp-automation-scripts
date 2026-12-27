@@ -1,0 +1,10 @@
+// Bambda: HTTP history / Proxy filter
+// Flags any response that leaks a database error string.
+// Fast way to spot SQL injection candidates in a noisy history.
+// Where to paste: Proxy > HTTP history > Filter bar > Scripts
+if (!requestResponse.hasResponse()) return false;
+String body = requestResponse.response().bodyToString();
+return body.contains("SQLITE_ERROR")
+    || body.contains("You have an error in your SQL syntax")
+    || body.contains("ORA-")
+    || body.contains("Unclosed quotation mark");

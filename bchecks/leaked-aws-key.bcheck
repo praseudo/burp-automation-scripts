@@ -1,0 +1,14 @@
+metadata:
+    language: v1-beta
+    name: "Leaked AWS Access Key ID"
+    author: "Carlos Montoya"
+    tags: "passive"
+
+given response then
+    if {latest.response} matches "AKIA[0-9A-Z]{16}" then
+        report issue:
+            severity: high
+            confidence: firm
+            detail: "Leaked AWS Access Key ID."
+            remediation: "Rotate the key and stop exposing it."
+    end if
